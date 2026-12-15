@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сергей Хомченко — сайты, Telegram-боты и веб-инструменты по-человечески</title>
+  <meta name="description" content="Аккуратные сайты-визитки, боты для каналов и калькуляторы с помощью сильных нейросетей и инженерного подхода. От 5 000 ₽, запуск за 1–3 дня, честная цена без сюрпризов.">
+
+  <!-- OpenGraph / Twitter. Домен финальный: navibike.github.io -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://navibike.github.io/">
+  <meta property="og:title" content="Сергей Хомченко — сайты, Telegram-боты и веб-инструменты по-человечески">
+  <meta property="og:description" content="Аккуратные сайты-визитки, боты для каналов и калькуляторы. От 5 000 ₽ и за 1–3 дня. Честная цена, без абонентской платы.">
+  <!-- og:image отдаём jpg: webp понимают не все краулеры -->
+  <meta property="og:image" content="https://navibike.github.io/images/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Сергей Хомченко — сайты, боты и веб-инструменты по-человечески">
+  <meta name="twitter:description" content="От 5 000 ₽ и за 1–3 дня. Честная цена, без абонентской платы конструкторам.">
+  <meta name="twitter:image" content="https://navibike.github.io/images/og-preview.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <link rel="preload" href="fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/app.min.css">
+</head>
+<body class="bg-canvas text-ink-main font-sans antialiased selection:bg-primary/25 selection:text-primary-hover">
+
+  <!-- ==========================================
+       ИНТРО КАЛЛИГРАФИИ (один раз за сессию)
+       ========================================== -->
+  <div id="intro" aria-hidden="true">
+    <div id="intro-sign" class="w-[min(640px,86vw)]">
+      <svg viewBox="0 0 720 420" class="w-full h-auto" role="img" aria-label="Каллиграфический знак Сергея Хомченко">
+        <defs>
+          <linearGradient id="shimmer-grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#D4B483" stop-opacity="0"/>
+            <stop offset="0.5" stop-color="#D4B483"/>
+            <stop offset="1" stop-color="#D4B483" stop-opacity="0"/>
+          </linearGradient>
+          <mask id="mask-a">
+            <rect id="mask-ra" x="40" y="20" width="380" height="340" fill="#fff" style="transform-origin:60px 340px; transform:scaleX(0);"/>
+          </mask>
+          <mask id="mask-b">
+            <rect id="mask-rb" x="360" y="20" width="180" height="340" fill="#fff" style="transform-origin:374px 335px; transform:scaleX(0);"/>
+          </mask>
+          <mask id="mask-c">
+            <rect id="mask-rc" x="520" y="40" width="180" height="320" fill="#fff" style="transform-origin:530px 334px; transform:scaleX(0);"/>
+          </mask>
+          <mask id="mask-d">
+            <rect id="mask-rd" x="50" y="182" width="680" height="60" fill="#fff" style="transform-origin:56px 218px; transform:scaleX(0);"/>
+          </mask>
+        </defs>
+
+        <!-- штрих 1: спираль → пик 1 → долина -->
+        <g mask="url(#mask-a)" fill="#F2F0EB" stroke="#F2F0EB" stroke-linecap="round">
+          <path d="M88 262 C58 290 60 328 94 336 C124 343 144 318 136 298" fill="none" stroke-width="5"/>
+          <path d="M136 298 C142 282 130 272 118 280" fill="none" stroke-width="2.6"/>
+          <path d="M98 256 C160 226 240 152 276 104" fill="none" stroke-width="9"/>
+          <path d="M276 104 C286 88 294 72 300 58" fill="none" stroke-width="4"/>
+          <path d="M300 58 C316 116 344 258 368 328" fill="none" stroke-width="6.5"/>
+          <path d="M368 328 C372 340 376 344 380 342" fill="none" stroke-width="3"/>
+        </g>
+
+        <!-- штрих 2: пик 2 -->
+        <g mask="url(#mask-b)" fill="#F2F0EB" stroke="#F2F0EB" stroke-linecap="round">
+          <path d="M374 330 C402 246 442 96 462 36" fill="none" stroke-width="9"/>
+          <path d="M462 36 C478 130 506 268 526 332" fill="none" stroke-width="6"/>
+        </g>
+
+        <!-- штрих 3: пик 3 + хвост-завиток -->
+        <g mask="url(#mask-c)" fill="#F2F0EB" stroke="#F2F0EB" stroke-linecap="round">
+          <path d="M530 334 C552 244 582 136 608 90" fill="none" stroke-width="7"/>
+          <path d="M608 90 C626 148 640 244 650 296" fill="none" stroke-width="5"/>
+          <path d="M650 296 C656 312 662 320 672 316" fill="none" stroke-width="2.6"/>
+        </g>
+
+        <!-- штрих 4: сквозная черта + блик -->
+        <g mask="url(#mask-d)" stroke-linecap="round" fill="none">
+          <path d="M84 220 C72 220 64 212 68 202" stroke="#F2F0EB" stroke-width="2.4"/>
+          <path d="M84 220 C300 208 520 202 660 204" stroke="#F2F0EB" stroke-width="3"/>
+          <path d="M660 204 C688 202 704 201 718 200" stroke="#F2F0EB" stroke-width="1.3"/>
+          <path class="intro-shimmer" d="M84 220 C300 208 520 202 660 204" stroke-width="4.5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       ШАПКА (72px, тёмное стекло)
+       ========================================== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 h-[72px] bg-canvas/85 backdrop-blur-md glass border-x-0 border-t-0">
+    <div class="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+
+      <!-- слот логотипа: интро приземляется точно сюда -->
+      <a href="#top" class="logo-slot relative flex items-center gap-3 min-h-11 group shrink-0">
+        <span id="header-logo" class="w-12 h-8 rounded-md bg-surface glass flex items-center justify-center overflow-hidden group-hover:border-primary/50 transition-colors">
+          <svg viewBox="0 0 720 420" class="w-11 h-auto" aria-hidden="true">
+            <g fill="none" stroke="#E8E6E1" stroke-linecap="round">
+              <path d="M88 262 C58 290 60 328 94 336 C124 343 144 318 136 298" stroke-width="16" opacity="0.9"/>
+              <path d="M136 298 C142 282 130 272 118 280" stroke-width="8" opacity="0.9"/>
+              <path d="M98 256 C160 226 240 152 276 104" stroke-width="26" opacity="0.95"/>
+              <path d="M276 104 C286 88 294 72 300 58" stroke-width="12"/>
+              <path d="M300 58 C316 116 344 258 368 328" stroke-width="19" opacity="0.95"/>
+              <path d="M368 328 C372 340 376 344 380 342" stroke-width="9"/>
+              <path d="M374 330 C402 246 442 96 462 36" stroke-width="26" opacity="0.95"/>
+              <path d="M462 36 C478 130 506 268 526 332" stroke-width="17" opacity="0.95"/>
+              <path d="M530 334 C552 244 582 136 608 90" stroke-width="20" opacity="0.95"/>
+              <path d="M608 90 C626 148 640 244 650 296" stroke-width="14" opacity="0.95"/>
+              <path d="M650 296 C656 312 662 320 672 316" stroke-width="8"/>
+            </g>
+            <path class="logo-line-shimmer" d="M84 220 C300 208 520 202 660 204" fill="none" stroke-width="12" stroke-linecap="round"/>
+            <path d="M84 220 C72 220 64 212 68 202 C72 196 82 196 86 200 M84 220 C300 208 520 202 660 204 C688 202 704 201 718 200" fill="none" stroke="#E8E6E1" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="flex flex-col leading-tight">
+          <span class="font-display font-semibold tracking-tight text-ink-main text-sm sm:text-base">Сергей Хомченко</span>
+          <span class="hidden sm:flex items-center gap-1.5 text-[11px] text-ink-muted">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            Беру задачи · 1–3 дня
+          </span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Основная навигация">
+        <a href="#services" class="px-3 py-2 rounded-lg text-sm text-ink-muted hover:text-ink-main hover:bg-surface transition-colors">Что делаю</a>
+        <a href="#cases" class="px-3 py-2 rounded-lg text-sm text-ink-muted hover:text-ink-main hover:bg-surface transition-colors">Примеры</a>
+        <a href="#estimator" class="px-3 py-2 rounded-lg text-sm text-ink-muted hover:text-ink-main hover:bg-surface transition-colors">Оценщик</a>
+        <a href="#about" class="px-3 py-2 rounded-lg text-sm text-ink-muted hover:text-ink-main hover:bg-surface transition-colors">Обо мне</a>
+        <a href="#faq" class="px-3 py-2 rounded-lg text-sm text-ink-muted hover:text-ink-main hover:bg-surface transition-colors">Вопросы</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://t.me/serezhe" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center min-h-11 px-4 lg:px-5 rounded-full bg-primary hover:bg-primary-hover text-ink-on-light font-display font-semibold text-xs lg:text-sm transition-[background-color,transform] duration-150 active:scale-[0.97]">
+          Написать в Telegram
+        </a>
+        <button id="menu-btn" class="lg:hidden w-11 h-11 rounded-lg bg-surface glass flex items-center justify-center text-ink-main hover:text-white" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden border-b border-white/[0.08] bg-surface px-4 pt-2 pb-5">
+      <a href="#services" class="block py-3 text-sm text-ink-muted hover:text-white">Что делаю</a>
+      <a href="#cases" class="block py-3 text-sm text-ink-muted hover:text-white">Примеры</a>
+      <a href="#estimator" class="block py-3 text-sm text-ink-muted hover:text-white">Оценщик</a>
+      <a href="#about" class="block py-3 text-sm text-ink-muted hover:text-white">Обо мне</a>
+      <a href="#faq" class="block py-3 text-sm text-ink-muted hover:text-white">Вопросы</a>
+      <a href="https://t.me/serezhe" target="_blank" rel="noopener" class="block mt-3 text-center py-3 rounded-full bg-primary text-ink-on-light font-display font-semibold text-sm">Написать в Telegram</a>
+    </div>
+  </header>
+
+  <main id="top" class="pt-[72px]">
+
+    <!-- ==========================================
+         01. HERO
+         ========================================== -->
+    <section id="hero" class="pt-14 pb-16 md:pt-24 md:pb-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+          <div class="lg:col-span-7">
+            <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.08] tracking-tight text-white max-w-xl">
+              Сайты, Telegram-боты и&nbsp;веб-инструменты по-человечески
+            </h1>
+            <p class="mt-6 text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl">
+              Без накруток за офис и менеджеров. Собираю аккуратные сайты, боты для каналов и калькуляторы с помощью сильных нейросетей и инженерного подхода — от&nbsp;5&nbsp;000&nbsp;₽ и&nbsp;за&nbsp;1–3&nbsp;дня.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-baseline gap-x-8 gap-y-4 font-mono text-sm">
+              <div>
+                <div class="text-primary font-semibold text-lg tabular-nums">от 5 000 ₽</div>
+                <div class="text-ink-muted text-xs mt-0.5">базовая сборка</div>
+              </div>
+              <div>
+                <div class="text-primary font-semibold text-lg tabular-nums">1–3 дня</div>
+                <div class="text-ink-muted text-xs mt-0.5">до запуска</div>
+              </div>
+              <div>
+                <div class="text-primary font-semibold text-lg tabular-nums">0 ₽/мес</div>
+                <div class="text-ink-muted text-xs mt-0.5">без оплаты конструкторам</div>
+              </div>
+            </div>
+
+            <div class="mt-9 flex flex-col sm:flex-row gap-3">
+              <a href="#estimator" class="inline-flex items-center justify-center min-h-12 px-7 rounded-full bg-primary hover:bg-primary-hover text-ink-on-light font-display font-semibold text-sm transition-[background-color,transform] duration-150 active:scale-[0.97]">
+                Прикинуть свою задачу
+              </a>
+              <a href="https://t.me/serezhe" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-12 px-7 rounded-full bg-surface glass hover:bg-surface-elevated text-ink-main font-medium text-sm transition-colors">
+                Написать в Telegram
+              </a>
+            </div>
+          </div>
+
+          <figure class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden glass bg-surface">
+              <img
+                src="images/hero-workstation.webp"
+                alt="Рабочий стол: на экране ноутбука — код сайта, на телефоне — готовая мобильная версия"
+                width="1600"
+                height="900"
+                class="w-full h-auto"
+                loading="eager"
+                fetchpriority="high"
+              >
+            </div>
+            <figcaption class="mt-3 text-xs text-ink-muted text-center">Рабочий процесс: слева — сборка, справа — то, что увидят ваши клиенты</figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         02. ЧТО ДЕЛАЮ (витрина)
+         ========================================== -->
+    <section id="services" class="py-20 md:py-24 border-t border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">Что именно я делаю и сколько это стоит</h2>
+        <p class="mt-4 text-base sm:text-lg text-ink-muted max-w-2xl leading-relaxed">
+          Три основных направления и мелкие доработки. Цены — честные и сразу на виду: без «узнайте стоимость в личке».
+        </p>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <article class="soft-reveal rounded-2xl overflow-hidden glass bg-surface hover:bg-surface-elevated transition-colors flex flex-col">
+            <img src="images/service-websites.webp" alt="Монитор и телефон с сайтом-визиткой: услуги, цены, кнопки связи" width="1200" height="675" class="w-full h-auto aspect-video object-cover" loading="lazy">
+            <div class="p-6 sm:p-7 flex flex-col flex-1">
+              <h3 class="font-display font-bold text-xl text-white">Сайт-визитка или лендинг</h3>
+              <p class="mt-1 font-mono text-sm text-primary tabular-nums">от 5 000 ₽ · 1–2 дня</p>
+              <p class="mt-4 text-sm text-ink-muted leading-relaxed flex-1">
+                Одностраничный сайт до 6–7 смысловых блоков под услугу, мастера, эксперта или своё дело. Чёткий вид на телефоне, приём заявок в Telegram, помощь с формулировкой текстов, 2 круга правок — и без абонентской платы конструкторам.
+              </p>
+              <a href="https://t.me/serezhe?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82-%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20%D0%B8%D0%BB%D0%B8%20%D0%BB%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3%20(%D0%BE%D1%82%205%20000%20%E2%82%BD)" target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center min-h-11 px-5 rounded-full bg-primary/10 hover:bg-primary hover:text-ink-on-light text-primary font-display font-semibold text-sm transition-colors">
+                Обсудить сайт-визитку
+              </a>
+            </div>
+          </article>
+
+          <article class="soft-reveal rounded-2xl overflow-hidden glass bg-surface hover:bg-surface-elevated transition-colors flex flex-col">
+            <img src="images/service-bots.webp" alt="Telegram-бот принимает заявки, планшет показывает таблицу заказов и схему автоматизации" width="1200" height="675" class="w-full h-auto aspect-video object-cover" loading="lazy">
+            <div class="p-6 sm:p-7 flex flex-col flex-1">
+              <h3 class="font-display font-bold text-xl text-white">Telegram-бот для канала, группы или заявок</h3>
+              <p class="mt-1 font-mono text-sm text-primary tabular-nums">от 5 000 ₽ · 1–3 дня</p>
+              <p class="mt-4 text-sm text-ink-muted leading-relaxed flex-1">
+                Наводит порядок в чате или канале: приветствия, правила, выдача подарка за подписку. Принимает заявки, отвечает на частые вопросы и аккуратно складывает заказы в Google Таблицу.
+              </p>
+              <a href="https://t.me/serezhe?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20Telegram-%D0%B1%D0%BE%D1%82%D0%B0%20(%D0%BE%D1%82%205%20000%20%E2%82%BD)" target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center min-h-11 px-5 rounded-full bg-primary/10 hover:bg-primary hover:text-ink-on-light text-primary font-display font-semibold text-sm transition-colors">
+                Обсудить бота
+              </a>
+            </div>
+          </article>
+
+          <article class="soft-reveal rounded-2xl overflow-hidden glass bg-surface hover:bg-surface-elevated transition-colors flex flex-col">
+            <img src="images/service-calculators.webp" alt="Ноутбук с интерактивным калькулятором: шаги выбора и расчёт цены 5 000 ₽" width="1200" height="675" class="w-full h-auto aspect-video object-cover" loading="lazy">
+            <div class="p-6 sm:p-7 flex flex-col flex-1">
+              <h3 class="font-display font-bold text-xl text-white">Квиз, калькулятор или мини-инструмент</h3>
+              <p class="mt-1 font-mono text-sm text-primary tabular-nums">от 5 000 ₽ · 1–3 дня</p>
+              <p class="mt-4 text-sm text-ink-muted leading-relaxed flex-1">
+                Удобный калькулятор расчёта цены для ваших клиентов, интерактивная мобильная визитка-гайд вместо скучного PDF или небольшой веб-инструмент под конкретную рутину.
+              </p>
+              <a href="https://t.me/serezhe?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D0%B2%D0%B8%D0%B7%2C%20%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%20%D0%B8%D0%BB%D0%B8%20%D0%BC%D0%B8%D0%BD%D0%B8-%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%20(%D0%BE%D1%82%205%20000%20%E2%82%BD)" target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center min-h-11 px-5 rounded-full bg-primary/10 hover:bg-primary hover:text-ink-on-light text-primary font-display font-semibold text-sm transition-colors">
+                Обсудить калькулятор
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4-я полоса: мелкие доработки -->
+        <div class="soft-reveal mt-6 rounded-2xl glass bg-surface p-6 sm:p-7 flex flex-col md:flex-row md:items-center gap-5">
+          <div class="flex-1">
+            <h3 class="font-display font-bold text-lg text-white">Мелкие доработки и связки <span class="font-mono text-primary text-base tabular-nums">· от 2 500 ₽ · от пары часов</span></h3>
+            <p class="mt-2 text-sm text-ink-muted leading-relaxed">
+              Поправить готовый сайт, ускорить загрузку, настроить кнопки связи или простую автоматизацию. Если нужна нестандартная или крупная задача — спокойно обсудим объём и заранее зафиксируем цену и срок, без сюрпризов в процессе.
+            </p>
+          </div>
+          <a href="https://t.me/serezhe?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BD%D0%B5%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%20%D0%B4%D0%BE%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%20(%D0%BE%D1%82%202%20500%20%E2%82%BD)" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-11 px-6 rounded-full bg-primary/10 hover:bg-primary hover:text-ink-on-light text-primary font-display font-semibold text-sm transition-colors whitespace-nowrap">
+            Написать про задачу
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         03. ОЦЕНЩИК (светлая полоса)
+         ========================================== -->
+    <section id="estimator" class="py-20 md:py-24 bg-light-band text-ink-on-light">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight">Прикиньте задачу за 3 клика</h2>
+        <p class="mt-4 text-base sm:text-lg text-ink-muted-on-light max-w-2xl leading-relaxed">
+          Выберите три пункта — сразу увидите ориентир цены, срок и что входит в работу. Точную стоимость зафиксируем в чате до старта.
+        </p>
+
+        <!-- тёмная приборная карточка на светлой полосе -->
+        <div class="mt-10 rounded-2xl bg-canvas text-ink-main p-6 sm:p-9 shadow-lift" role="group" aria-label="Оценщик задачи">
+
+          <fieldset>
+            <legend class="font-display font-semibold text-white text-sm">1 · Что нужно сделать</legend>
+            <div class="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Тип задачи" data-group="type">
+              <button class="chip px-5" role="radio" aria-checked="true" data-value="site">Сайт-визитка / лендинг</button>
+              <button class="chip px-5" role="radio" aria-checked="false" data-value="bot">Telegram-бот</button>
+              <button class="chip px-5" role="radio" aria-checked="false" data-value="quiz">Квиз / калькулятор</button>
+              <button class="chip px-5" role="radio" aria-checked="false" data-value="fix">Небольшая доработка</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="mt-7">
+            <legend class="font-display font-semibold text-white text-sm">2 · Есть ли тексты и фото</legend>
+            <div class="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Тексты и фото" data-group="texts">
+              <button class="chip px-5" role="radio" aria-checked="true" data-value="own">Да, всё на руках</button>
+              <button class="chip px-5" role="radio" aria-checked="false" data-value="help">Нужна помощь — соберём вместе</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="mt-7">
+            <legend class="font-display font-semibold text-white text-sm">3 · Когда нужно</legend>
+            <div class="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Сроки" data-group="term">
+              <button class="chip px-5" role="radio" aria-checked="true" data-value="calm">Спокойно (1–3 дня)</button>
+              <button class="chip px-5" role="radio" aria-checked="false" data-value="urgent">Срочно (сегодня–завтра)</button>
+            </div>
+          </fieldset>
+
+          <!-- итог -->
+          <div class="mt-9 pt-7 border-t border-white/[0.1] grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-6 sm:gap-9 items-start">
+            <div>
+              <div class="text-xs font-mono text-ink-muted uppercase tracking-wider">Ориентир цены</div>
+              <div id="est-price" class="mt-1 font-mono font-bold text-4xl text-white tabular-nums" aria-live="polite">5 000 ₽</div>
+              <div id="est-term" class="mt-2 text-sm text-ink-muted">Срок: 1–3 дня</div>
+            </div>
+            <div>
+              <div class="text-xs font-mono text-ink-muted uppercase tracking-wider mb-2">Что входит</div>
+              <ul id="est-includes" class="space-y-1.5 text-sm text-ink-main" aria-live="polite"></ul>
+            </div>
+          </div>
+
+          <div class="mt-8">
+            <a id="est-tg" href="https://t.me/serezhe" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full sm:w-auto min-h-12 px-8 rounded-full bg-primary hover:bg-primary-hover text-ink-on-light font-display font-semibold text-sm transition-[background-color,transform] duration-150 active:scale-[0.97]">
+              Отправить этот расчёт Сергею в Telegram
+            </a>
+            <p class="mt-3 text-xs text-ink-muted">Ориентир — не оффер: точную цену зафиксируем в чате до начала работы.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         04. КТО ЗА ЭКРАНОМ (bento) + ПРИМЕРЫ
+         ========================================== -->
+    <section id="about" class="py-20 md:py-24 border-t border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">Кто за экраном</h2>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="soft-reveal rounded-2xl bg-surface glass p-7 md:row-span-2">
+            <div class="w-12 h-12 rounded-lg bg-canvas glass flex items-center justify-center font-display font-bold text-primary">СХ</div>
+            <h3 class="mt-4 font-display font-bold text-xl text-white">Сергей Хомченко</h3>
+            <p class="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
+              Раньше работал инженером-конструктором на реальном производстве, а сегодня собираю сайты, боты и рабочие веб-инструменты с помощью современных нейросетей. Привык отвечать за результат руками и головой, говорить прямо и не прятаться за красивыми словами.
+            </p>
+          </div>
+
+          <div class="soft-reveal rounded-2xl bg-surface glass p-7">
+            <h3 class="font-display font-bold text-lg text-white">Почему цена такая человеческая</h3>
+            <p class="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
+              Нейросети в умелых руках забирают большую часть рутины. Вы платите за готовый аккуратный инструмент и мой фокус, а не за аренду офиса и зарплату менеджерам.
+            </p>
+          </div>
+
+          <div class="soft-reveal rounded-2xl bg-surface glass p-7">
+            <h3 class="font-display font-bold text-lg text-white">Простые правила работы</h3>
+            <ul class="mt-3 space-y-2 text-sm sm:text-base text-ink-muted">
+              <li class="flex gap-2.5"><span class="mt-2 w-1 h-1 rounded-full bg-primary shrink-0" aria-hidden="true"></span>общаетесь напрямую со мной</li>
+              <li class="flex gap-2.5"><span class="mt-2 w-1 h-1 rounded-full bg-primary shrink-0" aria-hidden="true"></span>старт по предоплате 50% (2 500 ₽ для базовых задач)</li>
+              <li class="flex gap-2.5"><span class="mt-2 w-1 h-1 rounded-full bg-primary shrink-0" aria-hidden="true"></span>2 круга точечных правок уже включены</li>
+              <li class="flex gap-2.5"><span class="mt-2 w-1 h-1 rounded-full bg-primary shrink-0" aria-hidden="true"></span>все файлы и доступы полностью ваши</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Живые примеры -->
+        <div id="cases" class="mt-16">
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Живые примеры и другие проекты</h3>
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <a href="https://typology-auditorre.github.io/" target="_blank" rel="noopener" class="soft-reveal group rounded-2xl bg-surface glass p-6 hover:bg-surface-elevated transition-colors">
+              <div class="flex items-start justify-between gap-3">
+                <h4 class="font-display font-semibold text-ink-main">Сайт-визитка «Тень Сергея»</h4>
+                <span class="text-primary text-xs font-mono whitespace-nowrap">Открыть сайт ↗</span>
+              </div>
+              <p class="mt-2 text-sm text-ink-muted leading-relaxed">Мой личный проект по разбору характера: видео-отзывы, авторская анимация и встроенный тренажёр. Открывается в новой вкладке.</p>
+            </a>
+            <div class="soft-reveal rounded-2xl bg-surface glass p-6">
+              <h4 class="font-display font-semibold text-ink-main">Интерактивные мобильные гайды</h4>
+              <p class="mt-2 text-sm text-ink-muted leading-relaxed">Компактные страницы под телефон вместо тяжёлых PDF: удобно листать, всё всегда под рукой.</p>
+            </div>
+            <div class="soft-reveal rounded-2xl bg-surface glass p-6">
+              <h4 class="font-display font-semibold text-ink-main">Бот поддержки с ИИ и Google Таблицами</h4>
+              <p class="mt-2 text-sm text-ink-muted leading-relaxed">Автоматические ответы клиентам и аккуратный учёт заявок без ручного переписывания.</p>
+            </div>
+            <div class="soft-reveal rounded-2xl bg-surface glass p-6">
+              <h4 class="font-display font-semibold text-ink-main">Веб-инструменты для контента</h4>
+              <p class="mt-2 text-sm text-ink-muted leading-relaxed">Расшифровка длинных голосовых сообщений и автоматизация публикаций для каналов.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         05. КАК СТРОИТСЯ РАБОТА
+         ========================================== -->
+    <section id="how" class="py-20 md:py-24 border-t border-white/[0.06] bg-surface">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">Как строится работа</h2>
+        <ol class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <li class="soft-reveal rounded-2xl bg-canvas glass p-6">
+            <div class="font-display font-semibold text-ink-muted text-sm">Шаг 1</div>
+            <h3 class="mt-2 font-display font-semibold text-white">Диалог в Telegram</h3>
+            <p class="mt-2 text-sm text-ink-muted leading-relaxed">Короткий разговор за 5–10 минут — без анкет на 10 страниц.</p>
+          </li>
+          <li class="soft-reveal rounded-2xl bg-canvas glass p-6">
+            <div class="font-display font-semibold text-ink-muted text-sm">Шаг 2</div>
+            <h3 class="mt-2 font-display font-semibold text-white">Цена и старт</h3>
+            <p class="mt-2 text-sm text-ink-muted leading-relaxed">Договариваемся о цене, сроке и стартуем по предоплате 50%.</p>
+          </li>
+          <li class="soft-reveal rounded-2xl bg-canvas glass p-6">
+            <div class="font-display font-semibold text-ink-muted text-sm">Шаг 3</div>
+            <h3 class="mt-2 font-display font-semibold text-white">Черновик и правки</h3>
+            <p class="mt-2 text-sm text-ink-muted leading-relaxed">Через 1–2 дня показываю живой черновик, вносим до 2 кругов правок.</p>
+          </li>
+          <li class="soft-reveal rounded-2xl bg-canvas glass p-6">
+            <div class="font-display font-semibold text-ink-muted text-sm">Шаг 4</div>
+            <h3 class="mt-2 font-display font-semibold text-white">Запуск</h3>
+            <p class="mt-2 text-sm text-ink-muted leading-relaxed">Передаю готовый сайт или бота в ваши руки и помогаю запустить.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         06. ЧЕСТНЫЕ ВОПРОСЫ
+         ========================================== -->
+    <section id="faq" class="py-20 md:py-24 border-t border-white/[0.06]">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">Честные вопросы</h2>
+
+        <div class="mt-8 space-y-3">
+          <div class="faq-item rounded-2xl bg-surface glass" data-open="false">
+            <button class="faq-q w-full min-h-11 px-6 py-4 flex items-center justify-between gap-4 text-left font-display font-semibold text-ink-main text-sm sm:text-base" aria-expanded="false">
+              Почему от 5 000 ₽ — в чём подвох?
+              <svg class="faq-chevron w-5 h-5 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="faq-panel"><div><p class="px-6 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Подвоха нет. Я работаю один, у меня нет офиса, секретаря и посредников, а сильные нейросети забирают рутину — вёрстку, тексты-черновики, настройку. Сборки у меня отлаженные, поэтому честная цена за мой фокус получается такой. Вы платите за результат, а не за чужой офис.</p></div></div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-surface glass" data-open="false">
+            <button class="faq-q w-full min-h-11 px-6 py-4 flex items-center justify-between gap-4 text-left font-display font-semibold text-ink-main text-sm sm:text-base" aria-expanded="false">
+              Придётся ли платить каждый месяц за сайт, как на конструкторах?
+              <svg class="faq-chevron w-5 h-5 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="faq-panel"><div><p class="px-6 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Нет. Сайт размещается на бесплатном надёжном хостинге и ничего не стоит каждый месяц. А если захотите своё красивое имя вместо технического адреса — позже можно привязать свой домен .ru, это порядка 200 ₽ в год.</p></div></div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-surface glass" data-open="false">
+            <button class="faq-q w-full min-h-11 px-6 py-4 flex items-center justify-between gap-4 text-left font-display font-semibold text-ink-main text-sm sm:text-base" aria-expanded="false">
+              Что делать, если у меня нет готовых текстов и картинок?
+              <svg class="faq-chevron w-5 h-5 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="faq-panel"><div><p class="px-6 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Ничего страшного — это обычная ситуация. Помогу сформулировать понятные тексты и аккуратно оформить визуал прямо в процессе работы. Этот вариант есть и в оценщике выше: он сразу показывает цену с учётом помощи.</p></div></div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-surface glass" data-open="false">
+            <button class="faq-q w-full min-h-11 px-6 py-4 flex items-center justify-between gap-4 text-left font-display font-semibold text-ink-main text-sm sm:text-base" aria-expanded="false">
+              А если задача сложнее базового сайта или бота?
+              <svg class="faq-chevron w-5 h-5 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="faq-panel"><div><p class="px-6 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Обсудим все детали на старте и сразу назовём честную итоговую стоимость — без доплат «потом». Если задача выходит за рамки того, что я делаю хорошо, скажу об этом прямо и подскажу, к кому обратиться.</p></div></div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-surface glass" data-open="false">
+            <button class="faq-q w-full min-h-11 px-6 py-4 flex items-center justify-between gap-4 text-left font-display font-semibold text-ink-main text-sm sm:text-base" aria-expanded="false">
+              Как проходит оплата и передача работы?
+              <svg class="faq-chevron w-5 h-5 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="faq-panel"><div><p class="px-6 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">50% на старте и 50% после утверждения готового результата. Передаю все файлы и доступы полностью вам и помогаю с запуском — сайт и бот остаются вашими без всяких условий.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         07. ФИНАЛЬНЫЙ БЛОК
+         ========================================== -->
+    <section id="contact" class="py-20 md:py-24 border-t border-white/[0.06]">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="relative rounded-2xl bg-surface glass p-8 sm:p-12 text-center overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/70 to-transparent" aria-hidden="true"></div>
+          <svg viewBox="0 0 720 420" class="w-40 mx-auto" aria-hidden="true">
+            <g fill="none" stroke="#E8E6E1" stroke-linecap="round">
+              <path d="M88 262 C58 290 60 328 94 336 C124 343 144 318 136 298" stroke-width="16" opacity="0.9"/>
+              <path d="M98 256 C160 226 240 152 276 104" stroke-width="26" opacity="0.95"/>
+              <path d="M300 58 C316 116 344 258 368 328" stroke-width="19" opacity="0.95"/>
+              <path d="M374 330 C402 246 442 96 462 36" stroke-width="26" opacity="0.95"/>
+              <path d="M462 36 C478 130 506 268 526 332" stroke-width="17" opacity="0.95"/>
+              <path d="M530 334 C552 244 582 136 608 90" stroke-width="20" opacity="0.95"/>
+              <path d="M608 90 C626 148 640 244 650 296" stroke-width="14" opacity="0.95"/>
+            </g>
+            <path d="M84 220 C72 220 64 212 68 202 C72 196 82 196 86 200 M84 220 C300 208 520 202 660 204 C688 202 704 201 718 200" fill="none" stroke="#E8E6E1" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+          <h2 class="mt-6 font-display font-bold text-2xl sm:text-3xl text-white tracking-tight max-w-xl mx-auto leading-snug">
+            Есть идея сайта, бота или полезного инструмента? Напишите — обсудим за 5 минут
+          </h2>
+          <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
+            <a href="https://t.me/serezhe" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-12 px-8 rounded-full bg-primary hover:bg-primary-hover text-ink-on-light font-display font-semibold text-sm transition-[background-color,transform] duration-150 active:scale-[0.97]">
+              Написать Сергею в Telegram
+            </a>
+            <a href="https://t.me/shadow_auditor" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-12 px-8 rounded-full bg-canvas glass hover:bg-surface-elevated text-ink-main font-medium text-sm transition-colors">
+              Канал «Тень Сергея»
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-10 border-t border-white/[0.06] text-sm text-ink-muted">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="font-display font-semibold text-ink-main">Сергей Хомченко</div>
+      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2" aria-label="Служебные ссылки">
+        <a href="privacy.html" class="hover:text-ink-main transition-colors underline underline-offset-2">Политика конфиденциальности</a>
+        <a href="https://typology-auditorre.github.io/" target="_blank" rel="noopener" class="hover:text-ink-main transition-colors">Проект «Тень Сергея»</a>
+        <a href="#top" class="inline-flex items-center min-h-11 md:min-h-0 hover:text-primary transition-colors">Наверх ↑</a>
+      </nav>
+      <div class="text-xs text-ink-subtle">© 2026 Сергей Хомченко</div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* --- 1. МОБИЛЬНОЕ МЕНЮ --- */
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const open = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!open));
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }));
+      }
+
+      /* --- 2. ИНТРО КАЛЛИГРАФИИ ---
+         Один раз за сессию; reduced-motion — сразу финал. */
+      const intro = document.getElementById('intro');
+      const headerLogo = document.getElementById('header-logo');
+      const finishIntro = () => {
+        intro.classList.add('intro-done');
+        headerLogo.classList.remove('opacity-0');
+        setTimeout(() => intro.remove(), 500);
+      };
+
+      if (reducedMotion || sessionStorage.getItem('introSeen')) {
+        intro.remove();
+        headerLogo.classList.remove('opacity-0');
+      } else {
+        sessionStorage.setItem('introSeen', '1');
+        headerLogo.classList.add('opacity-0');
+
+        const easeWrite = 'cubic-bezier(0.65, 0, 0.35, 1)';
+        const anim = (el, keyframes, options) => el.animate(keyframes, options).finished;
+
+        // Такт 1 (0–0,65 с): спираль и пики «пишутся» шторками маски
+        anim(document.getElementById('mask-ra'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 650, delay: 40, easing: easeWrite, fill: 'forwards' });
+        anim(document.getElementById('mask-rb'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 420, delay: 300, easing: easeWrite, fill: 'forwards' });
+        anim(document.getElementById('mask-rc'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 380, delay: 420, easing: easeWrite, fill: 'forwards' });
+
+        // Такт 2 (0,42–0,78 с): черта прорезается + блик
+        anim(document.getElementById('mask-rd'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 360, delay: 420, easing: easeWrite, fill: 'forwards' });
+        const shimmer = document.querySelector('.intro-shimmer');
+        if (shimmer) {
+          shimmer.animate(
+            [{ strokeDashoffset: 130, opacity: 1 }, { strokeDashoffset: -560, opacity: 0 }],
+            { duration: 420, delay: 440, easing: 'ease-out', fill: 'forwards' }
+          );
+        }
+
+        // Такт 3 (0,82–1,40 с): FLIP — знак улетает в слот шапки
+        setTimeout(() => {
+          const sign = document.getElementById('intro-sign');
+          const slot = document.getElementById('header-logo');
+          const from = sign.getBoundingClientRect();
+          const to = slot.getBoundingClientRect();
+          const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+          const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+          const scale = to.width / from.width;
+          sign.animate(
+            [
+              { transform: 'translate3d(0, 0, 0) scale(1)' },
+              { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})` },
+            ],
+            { duration: 580, delay: 0, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          ).finished.then(() => finishIntro()).catch(finishIntro);
+        }, 820);
+      }
+
+      /* --- 3. ПОЯВЛЕНИЕ ВИТРИНЫ И ПРИМЕРОВ --- */
+      const revealEls = document.querySelectorAll('.soft-reveal');
+      if ('IntersectionObserver' in window && !reducedMotion) {
+        const io = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* --- 4. ОЦЕНЩИК ЗАДАЧИ ---
+         Матрица фиксированная: базовые цены + надбавки, итог всегда в 2 500–10 000 ₽. */
+      const EST = {
+        type: {
+          site: { label: 'сайт-визитка / лендинг', base: 5000, days: '1–2 дня', textsBonus: 2000,
+            includes: ['одностраничный сайт до 6–7 блоков', 'чёткий вид на телефоне', 'приём заявок в Telegram', '2 круга правок'] },
+          bot: { label: 'Telegram-бот', base: 5000, days: '1–3 дня', textsBonus: 1000,
+            includes: ['приветствия, правила, выдача подарка за подписку', 'приём заявок и частые вопросы', 'заявки аккуратно складываются в Google Таблицу'] },
+          quiz: { label: 'квиз / калькулятор', base: 5000, days: '1–3 дня', textsBonus: 1000,
+            includes: ['калькулятор расчёта цены для клиентов', 'интерактивная мобильная визитка-гайд', 'небольшой веб-инструмент под рутину'] },
+          fix: { label: 'небольшая доработка', base: 2500, days: 'от пары часов до 1 дня', textsBonus: 500,
+            includes: ['правки готового сайта', 'ускорение загрузки', 'настройка кнопок связи или простая автоматизация'] },
+        },
+        texts: {
+          own: { label: 'тексты и фото на руках', bonus: 0 },
+          help: { label: 'помощь с текстами и фото', bonus: null }, // надбавка берётся из type.textsBonus
+        },
+        term: {
+          calm: { label: 'спокойно, 1–3 дня', bonus: 0 },
+          urgent: { label: 'срочно, сегодня–завтра', bonus: 1500 },
+        },
+      };
+      const estState = { type: 'site', texts: 'own', term: 'calm' };
+      const fmt = (n) => n.toLocaleString('ru-RU') + ' ₽';
+
+      const updateEstimator = () => {
+        const type = EST.type[estState.type];
+        const textsBonus = estState.texts === 'help' ? type.textsBonus : 0;
+        const termBonus = EST.term[estState.term].bonus;
+        const price = type.base + textsBonus + termBonus;
+
+        document.getElementById('est-price').textContent = '≈ ' + fmt(price);
+        document.getElementById('est-term').textContent =
+          'Срок: ' + (estState.term === 'urgent' ? 'сегодня–завтра' : type.days);
+
+        const includes = [...type.includes];
+        if (estState.texts === 'help') includes.push('помощь с формулировкой текстов и оформлением');
+        const ul = document.getElementById('est-includes');
+        ul.innerHTML = '';
+        includes.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'flex gap-2.5';
+          li.innerHTML = '<span class="mt-2 w-1 h-1 rounded-full bg-primary shrink-0" aria-hidden="true"></span>' + item;
+          ul.appendChild(li);
+        });
+
+        const text = 'Привет! Ориентир по задаче:\n— Что: ' + type.label +
+          '\n— Тексты и фото: ' + EST.texts[estState.texts].label +
+          '\n— Срок: ' + EST.term[estState.term].label +
+          '\n— Ориентир: ~' + fmt(price).replace('\u00a0', ' ') +
+          '\nПодойдёт? Обсудим детали.';
+        document.getElementById('est-tg').href =
+          'https://t.me/serezhe?text=' + encodeURIComponent(text);
+      };
+
+      document.querySelectorAll('[data-group]').forEach((groupEl) => {
+        const group = groupEl.getAttribute('data-group');
+        groupEl.querySelectorAll('.chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            groupEl.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-checked', 'false'));
+            chip.setAttribute('aria-checked', 'true');
+            estState[group] = chip.getAttribute('data-value');
+            updateEstimator();
+          });
+        });
+      });
+      updateEstimator();
+
+      /* --- 5. FAQ-АККОРДЕОН --- */
+      document.querySelectorAll('.faq-item').forEach((item) => {
+        const btn = item.querySelector('.faq-q');
+        btn.addEventListener('click', () => {
+          const open = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', String(!open));
+          btn.setAttribute('aria-expanded', String(!open));
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
