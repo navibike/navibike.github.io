@@ -35,8 +35,10 @@
        ИНТРО КАЛЛИГРАФИИ (один раз за сессию)
        ========================================== -->
   <div id="intro" aria-hidden="true">
-    <div id="intro-sign" class="w-[min(760px,90vw)]">
-      <video id="intro-video" class="w-full h-auto mix-blend-screen" autoplay muted playsinline preload="auto">
+    <div id="intro-bg" class="absolute inset-0 bg-canvas"></div>
+    <div id="intro-glow" aria-hidden="true" class="absolute inset-[-12%] pointer-events-none" style="background: radial-gradient(ellipse 62% 58% at 62% 44%, rgba(212,180,131,0.30), rgba(212,180,131,0.10) 48%, transparent 74%); opacity: 0;"></div>
+    <div id="intro-sign" class="relative w-[min(760px,90vw)]">
+      <video id="intro-video" class="w-full h-auto intro-video-mask" autoplay muted playsinline preload="auto">
         <source src="videos/logo-intro.mp4" type="video/mp4">
         <source src="videos/logo-intro.webm" type="video/webm">
       </video>
@@ -497,9 +499,12 @@
       }
 
       /* --- 2. ИНТРО: ВИДЕО-КАЛЛИГРАФИЯ ---
-         Один раз за сессию; ?intro=1 — форс-повтор; reduced-motion — сразу финал. */
+         Один раз за сессию; ?intro=1 — форс-повтор; reduced-motion — сразу финал.
+         Хронометраж: ролик 2,82 с @60fps; FLIP стартует за 0,25 с до конца и длится 950 мс. */
       const intro = document.getElementById('intro');
+      const introGlow = document.getElementById('intro-glow');
       const headerLogo = document.getElementById('header-logo');
+      const headerImg = headerLogo ? headerLogo.querySelector('img') : null;
       const video = document.getElementById('intro-video');
       const forceIntro = new URLSearchParams(location.search).get('intro') === '1';
       if (forceIntro) sessionStorage.removeItem('introSeen');
@@ -508,30 +513,7 @@
       const finishIntro = () => {
         intro.classList.add('intro-done');
         showHeaderLogo();
-        setTimeout(() => intro.remove(), 500);
-      };
-      const flipToHeader = () => {
-        const sign = document.getElementById('intro-sign');
-        const slot = document.getElementById('header-logo');
-        const from = sign.getBoundingClientRect();
-        const to = slot.getBoundingClientRect();
-        const dx = to.left + to.width / 2 - (from.left + from.width / 2);
-        const dy = to.top + to.height / 2 - (from.top + from.height / 2);
-        const scale = to.width / from.width;
-        sign.animate(
-          [{ transform: 'translate3d(0, 0, 0) scale(1)' }, { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})` }],
-          { duration: 580, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
-        ).finished.then(() => setTimeout(finishIntro, 150)).catch(finishIntro);
-      };
-      const fallbackImage = () => {
-        // автовоспроизведение заблокировано или файл недоступен: показываем статичный знак
-        video.classList.add('hidden');
-        const img = document.createElement('img');
-        img.src = 'images/logo-mark.webp';
-        img.alt = '';
-        img.className = 'w-64 h-auto';
-        document.getElementById('intro-sign').appendChild(img);
-        setTimeout(flipToHeader, 700);
+        setTimeout(() => intro.remove(), 800);
       };
 
       if (reducedMotion) {
@@ -542,11 +524,73 @@
         showHeaderLogo();
       } else {
         sessionStorage.setItem('introSeen', '1');
-        // muted-автоплей разрешён практически всеми браузерами; если нет — тихий фолбэк на logo-mark.webp
-        video.addEventListener('error', fallbackImage);
+
+        // тёплое сияние-дыхание: нарастает во второй половине прорисовки (1,4–2,6 с),
+        // медленно скользит по диагонали и растворяется во время подъёма знака
+        introGlow.animate(
+          [
+            { opacity: 0, transform: 'translate(24px, -18px)' },
+            { opacity: 0.24, transform: 'translate(-18px, 14px)', offset: 0.62 },
+            { opacity: 0.18, transform: 'translate(-30px, 22px)' },
+          ],
+          { duration: 2650, delay: 1350, easing: 'ease-in-out', fill: 'forwards' }
+        );
+
+        // FLIP: стартует за 0,25 с до финального кадра (rAF по currentTime), резерв — 'ended'
+        let flipStarted = false;
+        const startFlip = () => {
+          if (flipStarted) return;
+          flipStarted = true;
+          const sign = document.getElementById('intro-sign');
+          const slot = document.getElementById('header-logo');
+          const from = sign.getBoundingClientRect();
+          const to = slot.getBoundingClientRect();
+          const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+          const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+          const scale = Math.min(to.width / from.width, to.height / from.height);
+          // кроссфейд на статичный логотип в середине полёта
+          headerImg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 300, easing: 'ease-out', fill: 'forwards' });
+          video.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 300, easing: 'ease-out', fill: 'forwards' });
+          // растворение тёмной подложки — 750 мс, открывает первый экран
+          const introBg = document.getElementById('intro-bg');
+          introBg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 750, delay: 200, easing: 'ease-out', fill: 'forwards' });
+          sign.animate(
+            [{ transform: 'translate3d(0, 0, 0) scale(1)' }, { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})` }],
+            { duration: 950, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          ).finished.then(() => setTimeout(finishIntro, 500)).catch(finishIntro);
+        };
+        const watchEnd = () => {
+          if (flipStarted) return;
+          if (video.duration > 0 && video.currentTime >= video.duration - 0.25) { startFlip(); return; }
+          requestAnimationFrame(watchEnd);
+        };
+        requestAnimationFrame(watchEnd);
+        video.addEventListener('ended', startFlip);
+        // фолбэк: автоплей заблокирован или файл недоступен — статичный знак и переход в шапку
+        video.addEventListener('error', () => {
+          if (flipStarted) return;
+          flipStarted = true;
+          video.classList.add('hidden');
+          const img = document.createElement('img');
+          img.src = 'images/logo-mark.webp';
+          img.alt = '';
+          img.className = 'w-72 h-auto';
+          document.getElementById('intro-sign').appendChild(img);
+          setTimeout(finishIntro, 900);
+        });
         const p = video.play();
-        if (p) p.catch(fallbackImage);
-        video.addEventListener('ended', () => setTimeout(flipToHeader, 280));
+        if (p) p.catch(() => { flipStarted = true; fallbackFromPlay(); });
+        function fallbackFromPlay() {
+          if (flipStarted) return;
+          flipStarted = true;
+          video.classList.add('hidden');
+          const img = document.createElement('img');
+          img.src = 'images/logo-mark.webp';
+          img.alt = '';
+          img.className = 'w-72 h-auto';
+          document.getElementById('intro-sign').appendChild(img);
+          setTimeout(finishIntro, 900);
+        }
       }
 
       /* --- 3. ПОЯВЛЕНИЕ ВИТРИНЫ И ПРИМЕРОВ --- */
