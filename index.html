@@ -35,59 +35,12 @@
        ИНТРО КАЛЛИГРАФИИ (один раз за сессию)
        ========================================== -->
   <div id="intro" aria-hidden="true">
-    <div id="intro-sign" class="w-[min(640px,86vw)]">
-      <svg viewBox="0 0 720 420" class="w-full h-auto" role="img" aria-label="Каллиграфический знак Сергея Хомченко">
-        <defs>
-          <linearGradient id="shimmer-grad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#D4B483" stop-opacity="0"/>
-            <stop offset="0.5" stop-color="#D4B483"/>
-            <stop offset="1" stop-color="#D4B483" stop-opacity="0"/>
-          </linearGradient>
-          <mask id="mask-a">
-            <rect id="mask-ra" x="40" y="20" width="380" height="340" fill="#fff" style="transform-origin:60px 340px; transform:scaleX(0);"/>
-          </mask>
-          <mask id="mask-b">
-            <rect id="mask-rb" x="360" y="20" width="180" height="340" fill="#fff" style="transform-origin:374px 335px; transform:scaleX(0);"/>
-          </mask>
-          <mask id="mask-c">
-            <rect id="mask-rc" x="520" y="40" width="180" height="320" fill="#fff" style="transform-origin:530px 334px; transform:scaleX(0);"/>
-          </mask>
-          <mask id="mask-d">
-            <rect id="mask-rd" x="50" y="182" width="680" height="60" fill="#fff" style="transform-origin:56px 218px; transform:scaleX(0);"/>
-          </mask>
-        </defs>
-
-        <!-- штрих 1: спираль → пик 1 → долина -->
-        <g mask="url(#mask-a)" fill="#F2F0EB" stroke="#F2F0EB" stroke-linecap="round">
-          <path d="M88 262 C58 290 60 328 94 336 C124 343 144 318 136 298" fill="none" stroke-width="5"/>
-          <path d="M136 298 C142 282 130 272 118 280" fill="none" stroke-width="2.6"/>
-          <path d="M98 256 C160 226 240 152 276 104" fill="none" stroke-width="9"/>
-          <path d="M276 104 C286 88 294 72 300 58" fill="none" stroke-width="4"/>
-          <path d="M300 58 C316 116 344 258 368 328" fill="none" stroke-width="6.5"/>
-          <path d="M368 328 C372 340 376 344 380 342" fill="none" stroke-width="3"/>
-        </g>
-
-        <!-- штрих 2: пик 2 -->
-        <g mask="url(#mask-b)" fill="#F2F0EB" stroke="#F2F0EB" stroke-linecap="round">
-          <path d="M374 330 C402 246 442 96 462 36" fill="none" stroke-width="9"/>
-          <path d="M462 36 C478 130 506 268 526 332" fill="none" stroke-width="6"/>
-        </g>
-
-        <!-- штрих 3: пик 3 + хвост-завиток -->
-        <g mask="url(#mask-c)" fill="#F2F0EB" stroke="#F2F0EB" stroke-linecap="round">
-          <path d="M530 334 C552 244 582 136 608 90" fill="none" stroke-width="7"/>
-          <path d="M608 90 C626 148 640 244 650 296" fill="none" stroke-width="5"/>
-          <path d="M650 296 C656 312 662 320 672 316" fill="none" stroke-width="2.6"/>
-        </g>
-
-        <!-- штрих 4: сквозная черта + блик -->
-        <g mask="url(#mask-d)" stroke-linecap="round" fill="none">
-          <path d="M84 220 C72 220 64 212 68 202" stroke="#F2F0EB" stroke-width="2.4"/>
-          <path d="M84 220 C300 208 520 202 660 204" stroke="#F2F0EB" stroke-width="3"/>
-          <path d="M660 204 C688 202 704 201 718 200" stroke="#F2F0EB" stroke-width="1.3"/>
-          <path class="intro-shimmer" d="M84 220 C300 208 520 202 660 204" stroke-width="4.5"/>
-        </g>
-      </svg>
+    <div id="intro-sign" class="w-[min(760px,90vw)]">
+      <video id="intro-video" class="w-full h-auto mix-blend-screen" autoplay muted playsinline preload="auto">
+        <source src="videos/logo-intro.mp4" type="video/mp4">
+        <source src="videos/logo-intro.webm" type="video/webm">
+      </video>
+    </div>
     </div>
   </div>
 
@@ -99,24 +52,9 @@
 
       <!-- слот логотипа: интро приземляется точно сюда -->
       <a href="#top" class="logo-slot relative flex items-center gap-3 min-h-11 group shrink-0">
-        <span id="header-logo" class="w-12 h-8 rounded-md bg-surface glass flex items-center justify-center overflow-hidden group-hover:border-primary/50 transition-colors">
-          <svg viewBox="0 0 720 420" class="w-11 h-auto" aria-hidden="true">
-            <g fill="none" stroke="#E8E6E1" stroke-linecap="round">
-              <path d="M88 262 C58 290 60 328 94 336 C124 343 144 318 136 298" stroke-width="16" opacity="0.9"/>
-              <path d="M136 298 C142 282 130 272 118 280" stroke-width="8" opacity="0.9"/>
-              <path d="M98 256 C160 226 240 152 276 104" stroke-width="26" opacity="0.95"/>
-              <path d="M276 104 C286 88 294 72 300 58" stroke-width="12"/>
-              <path d="M300 58 C316 116 344 258 368 328" stroke-width="19" opacity="0.95"/>
-              <path d="M368 328 C372 340 376 344 380 342" stroke-width="9"/>
-              <path d="M374 330 C402 246 442 96 462 36" stroke-width="26" opacity="0.95"/>
-              <path d="M462 36 C478 130 506 268 526 332" stroke-width="17" opacity="0.95"/>
-              <path d="M530 334 C552 244 582 136 608 90" stroke-width="20" opacity="0.95"/>
-              <path d="M608 90 C626 148 640 244 650 296" stroke-width="14" opacity="0.95"/>
-              <path d="M650 296 C656 312 662 320 672 316" stroke-width="8"/>
-            </g>
-            <path class="logo-line-shimmer" d="M84 220 C300 208 520 202 660 204" fill="none" stroke-width="12" stroke-linecap="round"/>
-            <path d="M84 220 C72 220 64 212 68 202 C72 196 82 196 86 200 M84 220 C300 208 520 202 660 204 C688 202 704 201 718 200" fill="none" stroke="#E8E6E1" stroke-width="8" stroke-linecap="round"/>
-          </svg>
+        <span id="header-logo" class="w-12 rounded-md bg-surface glass p-1 overflow-hidden group-hover:border-primary/50 transition-colors opacity-0 transition-opacity duration-500">
+          <img src="images/logo-mark.webp" alt="Логотип — каллиграфический знак" width="720" height="480" class="w-full h-auto">
+        </span>
         </span>
         <span class="flex flex-col leading-tight">
           <span class="font-display font-semibold tracking-tight text-ink-main text-sm sm:text-base">Сергей Хомченко</span>
@@ -558,58 +496,57 @@
         }));
       }
 
-      /* --- 2. ИНТРО КАЛЛИГРАФИИ ---
-         Один раз за сессию; reduced-motion — сразу финал. */
+      /* --- 2. ИНТРО: ВИДЕО-КАЛЛИГРАФИЯ ---
+         Один раз за сессию; ?intro=1 — форс-повтор; reduced-motion — сразу финал. */
       const intro = document.getElementById('intro');
       const headerLogo = document.getElementById('header-logo');
+      const video = document.getElementById('intro-video');
+      const forceIntro = new URLSearchParams(location.search).get('intro') === '1';
+      if (forceIntro) sessionStorage.removeItem('introSeen');
+
+      const showHeaderLogo = () => headerLogo.classList.remove('opacity-0');
       const finishIntro = () => {
         intro.classList.add('intro-done');
-        headerLogo.classList.remove('opacity-0');
+        showHeaderLogo();
         setTimeout(() => intro.remove(), 500);
       };
+      const flipToHeader = () => {
+        const sign = document.getElementById('intro-sign');
+        const slot = document.getElementById('header-logo');
+        const from = sign.getBoundingClientRect();
+        const to = slot.getBoundingClientRect();
+        const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+        const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+        const scale = to.width / from.width;
+        sign.animate(
+          [{ transform: 'translate3d(0, 0, 0) scale(1)' }, { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})` }],
+          { duration: 580, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+        ).finished.then(() => setTimeout(finishIntro, 150)).catch(finishIntro);
+      };
+      const fallbackImage = () => {
+        // автовоспроизведение заблокировано или файл недоступен: показываем статичный знак
+        video.classList.add('hidden');
+        const img = document.createElement('img');
+        img.src = 'images/logo-mark.webp';
+        img.alt = '';
+        img.className = 'w-64 h-auto';
+        document.getElementById('intro-sign').appendChild(img);
+        setTimeout(flipToHeader, 700);
+      };
 
-      if (reducedMotion || sessionStorage.getItem('introSeen')) {
+      if (reducedMotion) {
         intro.remove();
-        headerLogo.classList.remove('opacity-0');
+        showHeaderLogo();
+      } else if (sessionStorage.getItem('introSeen') && !forceIntro) {
+        intro.remove();
+        showHeaderLogo();
       } else {
         sessionStorage.setItem('introSeen', '1');
-        headerLogo.classList.add('opacity-0');
-
-        const easeWrite = 'cubic-bezier(0.65, 0, 0.35, 1)';
-        const anim = (el, keyframes, options) => el.animate(keyframes, options).finished;
-
-        // Такт 1 (0–0,65 с): спираль и пики «пишутся» шторками маски
-        anim(document.getElementById('mask-ra'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 650, delay: 40, easing: easeWrite, fill: 'forwards' });
-        anim(document.getElementById('mask-rb'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 420, delay: 300, easing: easeWrite, fill: 'forwards' });
-        anim(document.getElementById('mask-rc'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 380, delay: 420, easing: easeWrite, fill: 'forwards' });
-
-        // Такт 2 (0,42–0,78 с): черта прорезается + блик
-        anim(document.getElementById('mask-rd'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 360, delay: 420, easing: easeWrite, fill: 'forwards' });
-        const shimmer = document.querySelector('.intro-shimmer');
-        if (shimmer) {
-          shimmer.animate(
-            [{ strokeDashoffset: 130, opacity: 1 }, { strokeDashoffset: -560, opacity: 0 }],
-            { duration: 420, delay: 440, easing: 'ease-out', fill: 'forwards' }
-          );
-        }
-
-        // Такт 3 (0,82–1,40 с): FLIP — знак улетает в слот шапки
-        setTimeout(() => {
-          const sign = document.getElementById('intro-sign');
-          const slot = document.getElementById('header-logo');
-          const from = sign.getBoundingClientRect();
-          const to = slot.getBoundingClientRect();
-          const dx = to.left + to.width / 2 - (from.left + from.width / 2);
-          const dy = to.top + to.height / 2 - (from.top + from.height / 2);
-          const scale = to.width / from.width;
-          sign.animate(
-            [
-              { transform: 'translate3d(0, 0, 0) scale(1)' },
-              { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})` },
-            ],
-            { duration: 580, delay: 0, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
-          ).finished.then(() => finishIntro()).catch(finishIntro);
-        }, 820);
+        // muted-автоплей разрешён практически всеми браузерами; если нет — тихий фолбэк на logo-mark.webp
+        video.addEventListener('error', fallbackImage);
+        const p = video.play();
+        if (p) p.catch(fallbackImage);
+        video.addEventListener('ended', () => setTimeout(flipToHeader, 280));
       }
 
       /* --- 3. ПОЯВЛЕНИЕ ВИТРИНЫ И ПРИМЕРОВ --- */
