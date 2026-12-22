@@ -268,6 +268,8 @@
 </head>
 <body class="bg-canvas text-ink-main font-sans antialiased selection:bg-primary/25 selection:text-primary-hover">
 
+  <a class="skip-link" href="#top">Перейти к содержанию</a>
+
   <!-- ==========================================
        ИНТРО КАЛЛИГРАФИИ (один раз за сессию)
        ========================================== -->
@@ -307,7 +309,7 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <a href="https://t.me/serezhe" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center min-h-11 px-4 lg:px-5 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-display font-semibold text-xs lg:text-sm transition-[background-color,transform] duration-150 active:scale-[0.97]">
+        <a href="https://t.me/serezhe" data-metrika-goal="telegram_click" data-metrika-placement="header" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center min-h-11 px-4 lg:px-5 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-display font-semibold text-xs lg:text-sm transition-[background-color,transform] duration-150 active:scale-[0.97]">
           Написать в Telegram
         </a>
         <button id="menu-btn" class="lg:hidden w-11 h-11 rounded-lg bg-surface glass flex items-center justify-center text-ink-main hover:text-white" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="mobile-menu">
@@ -316,19 +318,19 @@
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden border-b border-white/[0.08] bg-surface px-4 pt-2 pb-5">
+    <nav id="mobile-menu" class="hidden lg:hidden border-b border-white/[0.08] bg-surface px-4 pt-2 pb-5" aria-label="Навигация по сайту" aria-hidden="true">
       <a href="#services" class="block py-3 text-sm text-ink-muted hover:text-white">Что делаю</a>
       <a href="#cases" class="block py-3 text-sm text-ink-muted hover:text-white">Примеры</a>
       <a href="#estimator" class="block py-3 text-sm text-ink-muted hover:text-white">Оценщик</a>
       <a href="#about" class="block py-3 text-sm text-ink-muted hover:text-white">Обо мне</a>
       <a href="#faq" class="block py-3 text-sm text-ink-muted hover:text-white">Вопросы</a>
-      <a href="https://t.me/serezhe" target="_blank" rel="noopener" class="block mt-3 text-center py-3 rounded-full bg-primary text-on-primary font-display font-semibold text-sm">Написать в Telegram</a>
-    </div>
+      <a href="https://t.me/serezhe" data-metrika-goal="telegram_click" data-metrika-placement="mobile_menu" target="_blank" rel="noopener" class="block mt-3 text-center py-3 rounded-full bg-primary text-on-primary font-display font-semibold text-sm">Написать в Telegram</a>
+    </nav>
   </header>
 
   <noscript><div><img src="https://mc.yandex.ru/watch/115276705" style="position:absolute;left:-9999px" alt=""></div></noscript>
 
-  <main id="top" class="pt-[72px]">
+  <main id="top" class="pt-[72px]" tabindex="-1">
 
     <!-- ==========================================
          01. HERO
@@ -341,7 +343,7 @@
             <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.08] tracking-tight text-white max-w-xl">
               Сайты, Telegram-боты и&nbsp;веб-инструменты по-человечески
             </h1>
-            <p class="mt-6 text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl">
+            <p class="mt-4 text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl">
               Без накруток за офис и менеджеров. Собираю аккуратные сайты, боты для каналов и калькуляторы с помощью сильных нейросетей и инженерного подхода — от&nbsp;5&nbsp;000&nbsp;₽ и&nbsp;за&nbsp;1–3&nbsp;дня.
             </p>
 
@@ -356,15 +358,15 @@
               </div>
               <div>
                 <div class="text-primary font-semibold text-lg tabular-nums">0 ₽/мес</div>
-                <div class="text-ink-muted text-xs mt-0.5">без оплаты конструкторам</div>
+                <div class="text-ink-muted text-xs mt-0.5">без абонплаты за конструктор</div>
               </div>
             </div>
 
             <div class="mt-9 flex flex-col sm:flex-row gap-3">
-              <a href="#estimator" class="inline-flex items-center justify-center min-h-12 px-7 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-display font-semibold text-sm transition-[background-color,transform] duration-150 active:scale-[0.97]">
+              <a href="#estimator" data-metrika-goal="estimate_click" data-metrika-placement="hero" class="inline-flex items-center justify-center min-h-12 px-7 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-display font-semibold text-sm transition-[background-color,transform] duration-150 active:scale-[0.97]">
                 Прикинуть свою задачу
               </a>
-              <a href="https://t.me/serezhe" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-12 px-7 rounded-full bg-surface glass hover:bg-surface-elevated text-ink-main font-medium text-sm transition-colors">
+              <a href="https://t.me/serezhe" data-metrika-goal="telegram_click" data-metrika-placement="hero" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-12 px-7 rounded-full bg-surface glass hover:bg-surface-elevated text-ink-main font-medium text-sm transition-colors">
                 Написать в Telegram
               </a>
             </div>
@@ -410,7 +412,7 @@
               <p class="mt-4 text-sm text-ink-muted leading-relaxed flex-1">
                 Одностраничный сайт до 6–7 смысловых блоков под услугу, мастера, эксперта или своё дело. Чёткий вид на телефоне, приём заявок в Telegram, помощь с формулировкой текстов, 2 круга правок — и без абонентской платы конструкторам.
               </p>
-              <a href="https://t.me/serezhe?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82-%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20%D0%B8%D0%BB%D0%B8%20%D0%BB%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3%20(%D0%BE%D1%82%205%20000%20%E2%82%BD)" target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center min-h-11 px-5 rounded-full bg-primary/10 hover:bg-primary hover:text-on-primary text-primary font-display font-semibold text-sm transition-colors">
+              <a href="https://t.me/serezhe?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82-%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20%D0%B8%D0%BB%D0%B8%20%D0%BB%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3%20(%D0%BE%D1%82%205%20000%20%E2%82%BD)" data-metrika-goal="telegram_click" data-metrika-placement="service_site" target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center min-h-11 px-5 rounded-full bg-primary/10 hover:bg-primary hover:text-on-primary text-primary font-display font-semibold text-sm transition-colors">
                 Обсудить сайт-визитку
               </a>
             </div>
@@ -424,7 +426,7 @@
               <p class="mt-4 text-sm text-ink-muted leading-relaxed flex-1">
                 Наводит порядок в чате или канале: приветствия, правила, выдача подарка за подписку. Принимает заявки, отвечает на частые вопросы и аккуратно складывает заказы в Google Таблицу.
               </p>
-              <a href="https://t.me/serezhe?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20Telegram-%D0%B1%D0%BE%D1%82%D0%B0%20(%D0%BE%D1%82%205%20000%20%E2%82%BD)" target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center min-h-11 px-5 rounded-full bg-primary/10 hover:bg-primary hover:text-on-primary text-primary font-display font-semibold text-sm transition-colors">
+              <a href="https://t.me/serezhe?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20Telegram-%D0%B1%D0%BE%D1%82%D0%B0%20(%D0%BE%D1%82%205%20000%20%E2%82%BD)" data-metrika-goal="telegram_click" data-metrika-placement="service_bot" target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center min-h-11 px-5 rounded-full bg-primary/10 hover:bg-primary hover:text-on-primary text-primary font-display font-semibold text-sm transition-colors">
                 Обсудить бота
               </a>
             </div>
@@ -438,7 +440,7 @@
               <p class="mt-4 text-sm text-ink-muted leading-relaxed flex-1">
                 Удобный калькулятор расчёта цены для ваших клиентов, интерактивная мобильная визитка-гайд вместо скучного PDF или небольшой веб-инструмент под конкретную рутину.
               </p>
-              <a href="https://t.me/serezhe?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D0%B2%D0%B8%D0%B7%2C%20%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%20%D0%B8%D0%BB%D0%B8%20%D0%BC%D0%B8%D0%BD%D0%B8-%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%20(%D0%BE%D1%82%205%20000%20%E2%82%BD)" target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center min-h-11 px-5 rounded-full bg-primary/10 hover:bg-primary hover:text-on-primary text-primary font-display font-semibold text-sm transition-colors">
+              <a href="https://t.me/serezhe?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D0%B2%D0%B8%D0%B7%2C%20%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%20%D0%B8%D0%BB%D0%B8%20%D0%BC%D0%B8%D0%BD%D0%B8-%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%20(%D0%BE%D1%82%205%20000%20%E2%82%BD)" data-metrika-goal="telegram_click" data-metrika-placement="service_tool" target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center min-h-11 px-5 rounded-full bg-primary/10 hover:bg-primary hover:text-on-primary text-primary font-display font-semibold text-sm transition-colors">
                 Обсудить калькулятор
               </a>
             </div>
@@ -475,8 +477,8 @@
           <div><!-- три шага -->
             <fieldset>
               <legend class="font-display font-semibold text-ink-main text-sm">1 · Что нужно сделать</legend>
-              <div class="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Тип задачи" data-group="type">
-                <button class="chip px-5" role="radio" aria-checked="true" data-value="site">Сайт-визитка / лендинг</button>
+              <div class="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Тип задачи" data-group="type" aria-required="true">
+                <button class="chip px-5" role="radio" aria-checked="true" tabindex="0" data-value="site">Сайт-визитка / лендинг</button>
                 <button class="chip px-5" role="radio" aria-checked="false" data-value="bot">Telegram-бот</button>
                 <button class="chip px-5" role="radio" aria-checked="false" data-value="quiz">Квиз / калькулятор</button>
                 <button class="chip px-5" role="radio" aria-checked="false" data-value="fix">Небольшая доработка</button>
@@ -509,7 +511,7 @@
               <div class="text-xs font-mono text-ink-muted uppercase tracking-wider mb-2">Что входит</div>
               <ul id="est-includes" class="space-y-1.5 text-sm text-ink-main" aria-live="polite"></ul>
             </div>
-            <a id="est-tg" href="https://t.me/serezhe" target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center w-full min-h-12 px-8 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-display font-semibold text-sm transition-[background-color,transform] duration-150 active:scale-[0.97]">
+            <a id="est-tg" href="https://t.me/serezhe" data-metrika-goal="telegram_click" data-metrika-placement="estimator" target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center w-full min-h-12 px-8 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-display font-semibold text-sm transition-[background-color,transform] duration-150 active:scale-[0.97]">
               Отправить этот расчёт Сергею в Telegram
             </a>
             <p class="mt-3 text-xs text-ink-muted">Ориентир — не оффер: точную цену зафиксируем в чате до начала работы.</p>
@@ -620,43 +622,43 @@
 
         <div class="mt-8 space-y-3">
           <div class="faq-item rounded-2xl bg-surface glass" data-open="false">
-            <button class="faq-q w-full min-h-11 px-6 py-4 flex items-center justify-between gap-4 text-left font-display font-semibold text-ink-main text-sm sm:text-base" aria-expanded="false">
+            <button id="faq-q-1" class="faq-q w-full min-h-11 px-6 py-4 flex items-center justify-between gap-4 text-left font-display font-semibold text-ink-main text-sm sm:text-base" aria-expanded="false" aria-controls="faq-panel-1">
               Почему от 5 000 ₽ — в чём подвох?
               <svg class="faq-chevron w-5 h-5 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
             </button>
-            <div class="faq-panel"><div><p class="px-6 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Подвоха нет. Я работаю один, у меня нет офиса, секретаря и посредников, а сильные нейросети забирают рутину — вёрстку, тексты-черновики, настройку. Сборки у меня отлаженные, поэтому честная цена за мой фокус получается такой. Вы платите за результат, а не за чужой офис.</p></div></div>
+            <div id="faq-panel-1" class="faq-panel" aria-hidden="true"><div><p class="px-6 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Подвоха нет. Я работаю один, у меня нет офиса, секретаря и посредников, а сильные нейросети забирают рутину — вёрстку, тексты-черновики, настройку. Сборки у меня отлаженные, поэтому честная цена за мой фокус получается такой. Вы платите за результат, а не за чужой офис.</p></div></div>
           </div>
 
           <div class="faq-item rounded-2xl bg-surface glass" data-open="false">
-            <button class="faq-q w-full min-h-11 px-6 py-4 flex items-center justify-between gap-4 text-left font-display font-semibold text-ink-main text-sm sm:text-base" aria-expanded="false">
+            <button id="faq-q-2" class="faq-q w-full min-h-11 px-6 py-4 flex items-center justify-between gap-4 text-left font-display font-semibold text-ink-main text-sm sm:text-base" aria-expanded="false" aria-controls="faq-panel-2">
               Придётся ли платить каждый месяц за сайт, как на конструкторах?
               <svg class="faq-chevron w-5 h-5 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
             </button>
-            <div class="faq-panel"><div><p class="px-6 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Нет. Сайт размещается на бесплатном надёжном хостинге и ничего не стоит каждый месяц. А если захотите своё красивое имя вместо технического адреса — позже можно привязать свой домен .ru, это порядка 200 ₽ в год.</p></div></div>
+            <div id="faq-panel-2" class="faq-panel" aria-hidden="true"><div><p class="px-6 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Нет. Сайт размещается на бесплатном надёжном хостинге и ничего не стоит каждый месяц. А если захотите своё красивое имя вместо технического адреса — позже можно привязать свой домен .ru, это порядка 200 ₽ в год.</p></div></div>
           </div>
 
           <div class="faq-item rounded-2xl bg-surface glass" data-open="false">
-            <button class="faq-q w-full min-h-11 px-6 py-4 flex items-center justify-between gap-4 text-left font-display font-semibold text-ink-main text-sm sm:text-base" aria-expanded="false">
+            <button id="faq-q-3" class="faq-q w-full min-h-11 px-6 py-4 flex items-center justify-between gap-4 text-left font-display font-semibold text-ink-main text-sm sm:text-base" aria-expanded="false" aria-controls="faq-panel-3">
               Что делать, если у меня нет готовых текстов и картинок?
               <svg class="faq-chevron w-5 h-5 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
             </button>
-            <div class="faq-panel"><div><p class="px-6 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Ничего страшного — это обычная ситуация. Помогу сформулировать понятные тексты и аккуратно оформить визуал прямо в процессе работы. Этот вариант есть и в оценщике выше: он сразу показывает цену с учётом помощи.</p></div></div>
+            <div id="faq-panel-3" class="faq-panel" aria-hidden="true"><div><p class="px-6 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Ничего страшного — это обычная ситуация. Помогу сформулировать понятные тексты и аккуратно оформить визуал прямо в процессе работы. Этот вариант есть и в оценщике выше: он сразу показывает цену с учётом помощи.</p></div></div>
           </div>
 
           <div class="faq-item rounded-2xl bg-surface glass" data-open="false">
-            <button class="faq-q w-full min-h-11 px-6 py-4 flex items-center justify-between gap-4 text-left font-display font-semibold text-ink-main text-sm sm:text-base" aria-expanded="false">
+            <button id="faq-q-4" class="faq-q w-full min-h-11 px-6 py-4 flex items-center justify-between gap-4 text-left font-display font-semibold text-ink-main text-sm sm:text-base" aria-expanded="false" aria-controls="faq-panel-4">
               А если задача сложнее базового сайта или бота?
               <svg class="faq-chevron w-5 h-5 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
             </button>
-            <div class="faq-panel"><div><p class="px-6 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Обсудим все детали на старте и сразу назовём честную итоговую стоимость — без доплат «потом». Если задача выходит за рамки того, что я делаю хорошо, скажу об этом прямо и подскажу, к кому обратиться.</p></div></div>
+            <div id="faq-panel-4" class="faq-panel" aria-hidden="true"><div><p class="px-6 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Обсудим все детали на старте и сразу назовём честную итоговую стоимость — без доплат «потом». Если задача выходит за рамки того, что я делаю хорошо, скажу об этом прямо и подскажу, к кому обратиться.</p></div></div>
           </div>
 
           <div class="faq-item rounded-2xl bg-surface glass" data-open="false">
-            <button class="faq-q w-full min-h-11 px-6 py-4 flex items-center justify-between gap-4 text-left font-display font-semibold text-ink-main text-sm sm:text-base" aria-expanded="false">
+            <button id="faq-q-5" class="faq-q w-full min-h-11 px-6 py-4 flex items-center justify-between gap-4 text-left font-display font-semibold text-ink-main text-sm sm:text-base" aria-expanded="false" aria-controls="faq-panel-5">
               Как проходит оплата и передача работы?
               <svg class="faq-chevron w-5 h-5 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
             </button>
-            <div class="faq-panel"><div><p class="px-6 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">50% на старте и 50% после утверждения готового результата. Передаю все файлы и доступы полностью вам и помогаю с запуском — сайт и бот остаются вашими без всяких условий.</p></div></div>
+            <div id="faq-panel-5" class="faq-panel" aria-hidden="true"><div><p class="px-6 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">50% на старте и 50% после утверждения готового результата. Передаю все файлы и доступы полностью вам и помогаю с запуском — сайт и бот остаются вашими без всяких условий.</p></div></div>
           </div>
         </div>
       </div>
@@ -677,10 +679,10 @@
             Есть идея сайта, бота или полезного инструмента? Напишите — обсудим за 5 минут
           </h2>
           <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-            <a href="https://t.me/serezhe" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-12 px-8 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-display font-semibold text-sm transition-[background-color,transform] duration-150 active:scale-[0.97]">
+            <a href="https://t.me/serezhe" data-metrika-goal="telegram_click" data-metrika-placement="footer" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-12 px-8 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-display font-semibold text-sm transition-[background-color,transform] duration-150 active:scale-[0.97]">
               Написать Сергею в Telegram
             </a>
-            <a href="https://t.me/shadow_auditor" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-12 px-8 rounded-full bg-canvas glass hover:bg-surface-elevated text-ink-main font-medium text-sm transition-colors">
+            <a href="https://t.me/shadow_auditor" data-metrika-goal="channel_click" data-metrika-placement="footer" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-12 px-8 rounded-full bg-canvas glass hover:bg-surface-elevated text-ink-main font-medium text-sm transition-colors">
               Канал «Тень Сергея»
             </a>
           </div>
@@ -701,167 +703,7 @@
     </div>
   </footer>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      /* --- 1. МОБИЛЬНОЕ МЕНЮ --- */
-      const menuBtn = document.getElementById('menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener('click', () => {
-          const open = menuBtn.getAttribute('aria-expanded') === 'true';
-          menuBtn.setAttribute('aria-expanded', String(!open));
-          mobileMenu.classList.toggle('hidden');
-        });
-        mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          menuBtn.setAttribute('aria-expanded', 'false');
-        }));
-      }
-
-      /* --- 2. ИНТРО: ВИДЕО-КАЛЛИГРАФИЯ ---
-         Один раз за сессию; ?intro=1 — форс-повтор; reduced-motion — сразу финал.
-         Спокойная сцена без перемещений: знак прорисовывается на чистом чёрном
-         (тон в тон с шторкой), за 0,28 с до конца шторка целиком растворяется
-         за 0,9 с и удаляется; логотип в шапке статичен с самого начала. */
-      const intro = document.getElementById('intro');
-      const video = document.getElementById('intro-video');
-      const forceIntro = new URLSearchParams(location.search).get('intro') === '1';
-      if (forceIntro) sessionStorage.removeItem('introSeen');
-
-      const dismissIntro = () => {
-        intro.classList.add('intro-fading'); // opacity 1 -> 0 за 900 мс, CSS-кривая
-        setTimeout(() => intro.remove(), 950);
-      };
-
-      if (reducedMotion || (sessionStorage.getItem('introSeen') && !forceIntro)) {
-        intro.remove();
-      } else {
-        sessionStorage.setItem('introSeen', '1');
-
-        // растворение стартует за 0,28 с до конца ролика (rAF по currentTime), резерв — 'ended'
-        let fadeStarted = false;
-        const startFade = () => {
-          if (fadeStarted) return;
-          fadeStarted = true;
-          dismissIntro();
-        };
-        const watchEnd = () => {
-          if (fadeStarted) return;
-          if (video.duration > 0 && video.currentTime >= video.duration - 0.28) { startFade(); return; }
-          requestAnimationFrame(watchEnd);
-        };
-        requestAnimationFrame(watchEnd);
-        video.addEventListener('ended', startFade);
-
-        // фолбэк: автоплей заблокирован или файл недоступен — гасим шторку без ролика
-        const fallback = () => {
-          if (fadeStarted) return;
-          fadeStarted = true;
-          video.classList.add('hidden');
-          setTimeout(dismissIntro, 400);
-        };
-        video.addEventListener('error', fallback);
-        const p = video.play();
-        if (p) p.catch(fallback);
-      }
-
-      /* --- 3. ПОЯВЛЕНИЕ ВИТРИНЫ И ПРИМЕРОВ --- */
-      const revealEls = document.querySelectorAll('.soft-reveal');
-      if ('IntersectionObserver' in window && !reducedMotion) {
-        const io = new IntersectionObserver((entries, obs) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-        revealEls.forEach((el) => io.observe(el));
-      } else {
-        revealEls.forEach((el) => el.classList.add('is-visible'));
-      }
-
-      /* --- 4. ОЦЕНЩИК ЗАДАЧИ ---
-         Матрица фиксированная: базовые цены + надбавки, итог всегда в 2 500–10 000 ₽. */
-      const EST = {
-        type: {
-          site: { label: 'сайт-визитка / лендинг', base: 5000, days: '1–2 дня', textsBonus: 2000,
-            includes: ['одностраничный сайт до 6–7 блоков', 'чёткий вид на телефоне', 'приём заявок в Telegram', '2 круга правок'] },
-          bot: { label: 'Telegram-бот', base: 5000, days: '1–3 дня', textsBonus: 1000,
-            includes: ['приветствия, правила, выдача подарка за подписку', 'приём заявок и частые вопросы', 'заявки аккуратно складываются в Google Таблицу'] },
-          quiz: { label: 'квиз / калькулятор', base: 5000, days: '1–3 дня', textsBonus: 1000,
-            includes: ['калькулятор расчёта цены для клиентов', 'интерактивная мобильная визитка-гайд', 'небольшой веб-инструмент под рутину'] },
-          fix: { label: 'небольшая доработка', base: 2500, days: 'от пары часов до 1 дня', textsBonus: 500,
-            includes: ['правки готового сайта', 'ускорение загрузки', 'настройка кнопок связи или простая автоматизация'] },
-        },
-        texts: {
-          own: { label: 'тексты и фото на руках', bonus: 0 },
-          help: { label: 'помощь с текстами и фото', bonus: null }, // надбавка берётся из type.textsBonus
-        },
-        term: {
-          calm: { label: 'спокойно, 1–3 дня', bonus: 0 },
-          urgent: { label: 'срочно, сегодня–завтра', bonus: 1500 },
-        },
-      };
-      const estState = { type: 'site', texts: 'own', term: 'calm' };
-      const fmt = (n) => n.toLocaleString('ru-RU') + ' ₽';
-
-      const updateEstimator = () => {
-        const type = EST.type[estState.type];
-        const textsBonus = estState.texts === 'help' ? type.textsBonus : 0;
-        const termBonus = EST.term[estState.term].bonus;
-        const price = type.base + textsBonus + termBonus;
-
-        document.getElementById('est-price').textContent = '≈ ' + fmt(price);
-        document.getElementById('est-term').textContent =
-          'Срок: ' + (estState.term === 'urgent' ? 'сегодня–завтра' : type.days);
-
-        const includes = [...type.includes];
-        if (estState.texts === 'help') includes.push('помощь с формулировкой текстов и оформлением');
-        const ul = document.getElementById('est-includes');
-        ul.innerHTML = '';
-        includes.forEach((item) => {
-          const li = document.createElement('li');
-          li.className = 'flex gap-2.5';
-          li.innerHTML = '<span class="mt-2 w-1 h-1 rounded-full bg-primary shrink-0" aria-hidden="true"></span>' + item;
-          ul.appendChild(li);
-        });
-
-        const text = 'Привет! Ориентир по задаче:\n— Что: ' + type.label +
-          '\n— Тексты и фото: ' + EST.texts[estState.texts].label +
-          '\n— Срок: ' + EST.term[estState.term].label +
-          '\n— Ориентир: ~' + fmt(price).replace('\u00a0', ' ') +
-          '\nПодойдёт? Обсудим детали.';
-        document.getElementById('est-tg').href =
-          'https://t.me/serezhe?text=' + encodeURIComponent(text);
-      };
-
-      document.querySelectorAll('[data-group]').forEach((groupEl) => {
-        const group = groupEl.getAttribute('data-group');
-        groupEl.querySelectorAll('.chip').forEach((chip) => {
-          chip.addEventListener('click', () => {
-            groupEl.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-checked', 'false'));
-            chip.setAttribute('aria-checked', 'true');
-            estState[group] = chip.getAttribute('data-value');
-            updateEstimator();
-          });
-        });
-      });
-      updateEstimator();
-
-      /* --- 5. FAQ-АККОРДЕОН --- */
-      document.querySelectorAll('.faq-item').forEach((item) => {
-        const btn = item.querySelector('.faq-q');
-        btn.addEventListener('click', () => {
-          const open = item.getAttribute('data-open') === 'true';
-          item.setAttribute('data-open', String(!open));
-          btn.setAttribute('aria-expanded', String(!open));
-        });
-      });
-    });
-  </script>
+  <script src="scripts/app.js" defer></script>
 
 </body>
 </html>
