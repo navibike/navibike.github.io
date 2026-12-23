@@ -273,11 +273,12 @@
   <!-- ==========================================
        ИНТРО КАЛЛИГРАФИИ (один раз за сессию)
        ========================================== -->
-  <div id="intro" aria-hidden="true">
-    <video id="intro-video" class="w-[min(760px,90vw)] h-auto" autoplay muted playsinline preload="auto">
+  <div id="intro" role="region" aria-label="Интро с каллиграфическим знаком">
+    <video id="intro-video" aria-hidden="true" tabindex="-1" class="w-[min(760px,90vw)] h-auto" autoplay muted playsinline preload="auto">
       <source src="videos/logo-intro.mp4" type="video/mp4">
       <source src="videos/logo-intro.webm" type="video/webm">
     </video>
+    <button type="button" id="intro-skip" class="intro-skip" aria-label="Пропустить интро">Пропустить интро</button>
   </div>
 
   <!-- ==========================================
@@ -328,7 +329,7 @@
     </nav>
   </header>
 
-  <noscript><div><img src="https://mc.yandex.ru/watch/115276705" style="position:absolute;left:-9999px" alt=""></div></noscript>
+  <noscript><style>#intro{display:none!important}</style><div><img src="https://mc.yandex.ru/watch/115276705" style="position:absolute;left:-9999px" alt=""></div></noscript>
 
   <main id="top" class="pt-[72px]" tabindex="-1">
 

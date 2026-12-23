@@ -63,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* --- 2. ИНТРО: ВИДЕО-КАЛЛИГРАФИЯ --- */
   const intro = document.getElementById('intro');
   const video = document.getElementById('intro-video');
+  const introSkip = document.getElementById('intro-skip');
   const forceIntro = new URLSearchParams(location.search).get('intro') === '1';
   try {
     if (forceIntro) sessionStorage.removeItem('introSeen');
@@ -72,9 +73,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (intro && video) {
     const removeIntro = () => intro.remove();
+    let manualSkip = false;
     const dismissIntro = () => {
       intro.classList.add('intro-fading');
-      window.setTimeout(removeIntro, 950);
+      window.setTimeout(() => {
+        removeIntro();
+        if (manualSkip) {
+          document.querySelector('#hero a[href^="#"], #hero a[href*="t.me"]')?.focus({ preventScroll: true });
+        }
+      }, 950);
     };
     let seen = false;
     try { seen = sessionStorage.getItem('introSeen') === '1'; } catch { /* no-op */ }
@@ -99,6 +106,20 @@ document.addEventListener('DOMContentLoaded', () => {
       };
       requestAnimationFrame(watchEnd);
       video.addEventListener('ended', startFade);
+      const skipIntro = (method) => {
+        if (!intro.isConnected || manualSkip) return;
+        manualSkip = true;
+        video.pause();
+        reachGoal('intro_skip', { method });
+        if (!fadeStarted) {
+          fadeStarted = true;
+          dismissIntro();
+        }
+      };
+      introSkip?.addEventListener('click', () => skipIntro('button'));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !event.repeat && intro.isConnected) skipIntro('escape');
+      });
 
       const fallback = () => {
         if (fadeStarted) return;
